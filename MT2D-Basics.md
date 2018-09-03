@@ -8,6 +8,7 @@ This file defines how MT2D is going to be compiled, some of those settings are u
 * MT2D_SCREEN_RESIZE: Allows MT2D to resize the terminal in case of using a graphics rendering.
 * MT2D_SDL_GPU: Enables the use of the SDL_GPU render, you must include the SDL_GPU libs and, to be honest, was never finished nor tested.
 * MT2D_SDL_USING_DIRECTX_RENDER: Force SDL to ouse Directx instead of OpenGL
+
 <!> FUTURE DEFINITIONS WIP
 * MSDOS_USE_GRAPHICS: Sets MT2D To use the VGA mode instead of the Terminal mode under MS-DOS, it'll cost you worst font size for reading, alot more slower compared to the terminal and also the cost of extra system ram used for the engine (129KB max, ~3KB min), BUT, you'll have sprites support.
 * MSDOS_USE_DOUBLE_BUFFER: (MSDOS_USE_GRAPHICS must be defined) Sets MT2D to create a graphics buffer under the system ram so you get less latency by rendering a full block to the graphics card (uses 64KB of system ram)
