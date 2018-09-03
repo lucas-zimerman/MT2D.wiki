@@ -1,7 +1,7 @@
 MT2D Container is a way of storing multiple files into a single one, with encryption support.
 
 NOTE: It's planned that the Container struct will get a huge change, where all the loaded files datas are not going to be directly stored under the memory, instead, it'll be cached where the files are on the storage and when requested, this file will get loaded to the memory, with that the following functions are going to be added in the future:
-* BYTE * MT2D_Container_Get_Data(int ID, bool needDecryption): the turn a new array of bytes containing the decrypted data.
+* BYTE * MT2D_Container_Get_Data(int ID, bool needDecryption): return a new array of bytes containing the decrypted data.
 * void MT2D_Container_Update_Data(char *Name, BYTE *Data, int Lenght, bool shouldEncrypt): replaces the previous contained file on storage by the given file and encrypt it using the last public key stored in memory.
 *void MT2D_Container_Export_Memory_Container_To_File(int ID, char* containerPath, bool shouldEncrypt)
 
