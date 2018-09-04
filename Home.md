@@ -15,14 +15,15 @@ Here you'll find information about the usage of MT2D and how to compile it.
 
 ### Games Functions
 
+[MT2D_VAR](https://github.com/ibm5155/MT2D/wiki/MT2D_VAR)
+
 [CScript](https://github.com/ibm5155/MT2D/wiki/CScript)
 
-* How to create an Object with ObjectCore
+* ObjectCore
 
-
+* Object Scene
 
 ### BLANK PROJECT CONFIG
-
 
 * Android Studio Setup
 
