@@ -15,9 +15,7 @@ Here you'll find information about the usage of MT2D and how to compile it.
 
 ### Games Functions
 
-* CScript
-
-* How to create a new CScript
+[CScript](https://github.com/ibm5155/MT2D/wiki/CScript)
 
 * How to create an Object with ObjectCore
 
