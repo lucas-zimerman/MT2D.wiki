@@ -128,3 +128,71 @@ void Cscript_PlaySound(Object *object,MT2D_VAR **SoundName);
 void Cscript_PlayMusic(Object *object,MT2D_VAR **MusicName);
 
 ```
+
+### EXTRA EXAMPLES
+
+*Check if hte shibe was hit by a bad object, if so, decreases its health bar, plays a sound and mark the object as deleted.
+
+```C
+void TryBadHit(Object* Caller) {
+	if (Caller->SpacePosition.X <= Shibe->SpacePosition.X + Shibe->Size.X) {
+		if (Caller->SpacePosition.X + Caller->Size.X >= Shibe->SpacePosition.X) {
+			if (Caller->SpacePosition.Y <= Shibe->SpacePosition.Y + Shibe->Size.Y) {
+				if (Caller->SpacePosition.Y + Caller->Size.Y >= Shibe->SpacePosition.Y) {
+					MT2D_VAR ** x = MT2D_VAR_Create_Matrix1(Pointer_Health);
+					Cscript_VAR_DEC(Shibe, x);
+					free(x);
+					MT2D_Play_Audio("hit.wav");
+					Caller->CanDelete = true;
+				}
+			}
+		}
+	}
+}
+```
+
+* A menu system that checks the keyboard and what's the next selected item
+```C
+void TryMove(Object *Caller) {
+	int Key = 0;
+	if (MT2D_Keyboard_touched()) {
+		Key = MT2D_Keyboard_keytouched();
+		if (Key == arrow_key_pressed) {
+			Key = MT2D_Keyboard_keytouched();
+			if (Key == arrow_up_pressed) {
+				Selected = (Selected == 0 ? 2 : Selected - 1);
+				Caller->SpacePosition.Y = 90 + 30 * Selected;
+			}
+			else if (Key == arrow_down_pressed) {
+				Selected = (Selected == 2 ? 0 : Selected + 1);
+				Caller->SpacePosition.Y = 90 + 30 * Selected;
+			}
+		}
+		else if (Key == enter_pressed || Key == ' ') {
+			Enter_pressed = true;
+		}
+	}
+}
+```
+
+*Check if the player spaceship can shoot, main game loop informs into User_Vars[1] if a shoot was requested while User_Vars[0] stores the timeout for the next shoot, plus it creates a new projectile with fixed speed and initial position.
+```C
+void TryFire(Object *Caller) {
+	MT2D_VAR **Tmp;
+	if (*(int*)Caller->User_Vars[0].Data > 0) {
+		*(int*)Caller->User_Vars[0].Data = *(int*)Caller->User_Vars[0].Data - 1;
+	}
+	if (*(int*)Caller->User_Vars[1].Data == 1) {
+		if (*(int*)Caller->User_Vars[0].Data == 0) {
+			MT2D_VAR *NewPosX = MT2D_Object_Create_Var_Int("NewX", Caller->SpacePosition.X + Caller->Size.X + 3);
+			Tmp = MT2D_VAR_Create_Matrix4(NewPosX, Pointer_PosY, Const10, Const0);
+			Cscript_CreateObject(Caller, Projectile1, Tmp);
+			MT2D_Play_Audio("Projectiles/Proj.ogg");
+			free(Tmp);
+			*(int*)Caller->User_Vars[0].Data = 5;
+		}
+	}
+}
+```
+
+More examples can be found at ObjectCore
