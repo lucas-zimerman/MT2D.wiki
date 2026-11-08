@@ -1,3 +1,6 @@
+This WIKI is now Deprecated, only kept for history reasons. For proper documentation please check here https://github.com/lucas-zimerman/MT2D/blob/master/Documentation/README.md
+
+
 Welcome to the MT2D wiki!
 
 Here you'll find information about the usage of MT2D and how to compile it.
